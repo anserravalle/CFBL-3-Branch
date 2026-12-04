@@ -1,0 +1,106 @@
+{%- comment -%}
+  Client portal block for the Contact page. CFBL Clinical system.
+  Setup steps live in section settings, help links are blocks, so staff can edit both in the theme editor.
+{%- endcomment -%}
+<section class="cfbl-portal" id="client-portal">
+  <div class="cfbl-portal__inner">
+    <div class="cfbl-portal__lead">
+      <p class="cfbl-portal__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="cfbl-portal__title">{{ section.settings.title }}</h2>
+      <div class="cfbl-portal__intro">{{ section.settings.intro }}</div>
+      {%- if section.settings.portal_url != blank -%}
+        <a class="cfbl-portal__button" href="{{ section.settings.portal_url }}" target="_blank" rel="noopener">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="cfbl-portal__body">
+      <ol class="cfbl-portal__steps">
+        {%- if section.settings.step_1 != blank -%}<li>{{ section.settings.step_1 }}</li>{%- endif -%}
+        {%- if section.settings.step_2 != blank -%}<li>{{ section.settings.step_2 }}</li>{%- endif -%}
+        {%- if section.settings.step_3 != blank -%}<li>{{ section.settings.step_3 }}</li>{%- endif -%}
+      </ol>
+
+      {%- if section.blocks.size > 0 -%}
+        <p class="cfbl-portal__help-label">{{ section.settings.help_label }}</p>
+        <ul class="cfbl-portal__help">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.url }}" target="_blank" rel="noopener">{{ block.settings.label }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.note != blank -%}
+        <div class="cfbl-portal__note">{{ section.settings.note }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cfbl-portal { background: #EED9C5; color: #3D2D29; padding: 72px 20px; }
+  .cfbl-portal__inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
+  .cfbl-portal__eyebrow { font-family: Montserrat, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9D654E; margin: 0 0 12px; }
+  .cfbl-portal__title { font-family: 'Cormorant SC', serif; font-size: 40px; line-height: 1.1; color: #2B5275; margin: 0 0 18px; }
+  .cfbl-portal__intro { font-family: Montserrat, sans-serif; font-size: 16px; line-height: 1.65; }
+  .cfbl-portal__intro p { margin: 0 0 14px; }
+  .cfbl-portal__button { display: inline-block; margin-top: 10px; background: #2B5275; color: #fff; font-family: Montserrat, sans-serif; font-size: 15px; font-weight: 600; padding: 14px 26px; border-radius: 2px; text-decoration: none; }
+  .cfbl-portal__button:hover { background: #4E9FBF; }
+  .cfbl-portal__steps { font-family: Montserrat, sans-serif; font-size: 15px; line-height: 1.65; margin: 0 0 28px; padding-left: 22px; }
+  .cfbl-portal__steps li { margin-bottom: 14px; padding-left: 6px; }
+  .cfbl-portal__steps li::marker { font-family: 'Cormorant SC', serif; font-size: 20px; color: #2B5275; }
+  .cfbl-portal__help-label { font-family: Montserrat, sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9D654E; margin: 0 0 8px; }
+  .cfbl-portal__help { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid rgba(43,82,117,.25); }
+  .cfbl-portal__help li { border-bottom: 1px solid rgba(43,82,117,.25); }
+  .cfbl-portal__help a { display: block; padding: 12px 0; font-family: Montserrat, sans-serif; font-size: 15px; color: #2B5275; text-decoration: none; }
+  .cfbl-portal__help a::after { content: " \2192"; }
+  .cfbl-portal__help a:hover { color: #4E9FBF; }
+  .cfbl-portal__note { font-family: Montserrat, sans-serif; font-size: 13px; line-height: 1.6; color: #3D2D29; opacity: .85; }
+  .cfbl-portal__note p { margin: 0; }
+  @media (max-width: 800px) {
+    .cfbl-portal { padding: 48px 16px; }
+    .cfbl-portal__inner { grid-template-columns: 1fr; gap: 32px; }
+    .cfbl-portal__title { font-size: 32px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Client portal",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For current clients" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Client portal" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Paperwork, secure messages, and your appointments are in TherapyPortal, the client side of TherapyNotes.</p><p>Appointment reminders now come by email only. If you have not seen one, check your spam or junk folder and mark our messages as not spam.</p>" },
+    { "type": "url", "id": "portal_url", "label": "Portal link", "default": "https://www.therapyportal.com/p/cfbl19734/" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign in to TherapyPortal" },
+    { "type": "richtext", "id": "step_1", "label": "Step 1", "default": "<p><strong>Set up your account.</strong> Open the invitation email and follow the setup link. You will verify the client's date of birth and create a password.</p>" },
+    { "type": "richtext", "id": "step_2", "label": "Step 2", "default": "<p><strong>Bookmark the portal.</strong> After setup, sign in from the button on this page with your email and password. You do not need the invitation again.</p>" },
+    { "type": "richtext", "id": "step_3", "label": "Step 3", "default": "<p><strong>Invitation expired or missing?</strong> Invitations expire after seven days. That does not affect your care or your appointment. Call <a href=\"tel:3026083780\">(302) 608-3780</a> or email <a href=\"mailto:admin@balancedlivingde.com\">admin@balancedlivingde.com</a> and we will send a new one.</p>" },
+    { "type": "text", "id": "help_label", "label": "Help links heading", "default": "Step-by-step guides from TherapyNotes" },
+    { "type": "richtext", "id": "note", "label": "Privacy note", "default": "<p>Please keep private health information out of ordinary email. Use the portal's secure messaging instead.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Help link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Client portal",
+      "blocks": [
+        { "type": "link", "settings": { "label": "Reset your password", "url": "https://support.therapynotes.com/hc/en-us/articles/30661354791707-Resetting-Your-Password-as-a-TherapyPortal-User" } },
+        { "type": "link", "settings": { "label": "Complete and sign paperwork", "url": "https://support.therapynotes.com/hc/en-us/articles/30661350790043-Review-Sign-or-Upload-a-Document-as-a-TherapyPortal-User" } },
+        { "type": "link", "settings": { "label": "View and manage appointments", "url": "https://support.therapynotes.com/hc/en-us/articles/30661440880027-Request-and-Manage-Appointments-as-a-TherapyPortal-User" } },
+        { "type": "link", "settings": { "label": "Join a telehealth appointment", "url": "https://support.therapynotes.com/hc/en-us/articles/30661339116571-How-to-Join-a-Telehealth-Session-as-a-TherapyPortal-User" } },
+        { "type": "link", "settings": { "label": "Send a secure message", "url": "https://support.therapynotes.com/hc/en-us/articles/30661444948507-How-to-Use-Secure-Messaging-as-a-TherapyPortal-User" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
