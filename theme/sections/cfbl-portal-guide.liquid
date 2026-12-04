@@ -1,0 +1,236 @@
+{%- comment -%}
+  Client Portal page, CFBL Clinical system. Every panel is editable in the theme editor.
+  Block types: guide (TherapyNotes how-to), person (office contact), clinician (bio link), fix (troubleshooting).
+{%- endcomment -%}
+{%- liquid
+  assign guides = section.blocks | where: 'type', 'guide'
+  assign people = section.blocks | where: 'type', 'person'
+  assign clinicians = section.blocks | where: 'type', 'clinician'
+  assign fixes = section.blocks | where: 'type', 'fix'
+-%}
+<div class="pg">
+  <header class="pg-hero">
+    <div class="pg-wrap">
+      <p class="pg-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="pg-h1">{{ section.settings.title }}</h1>
+      <div class="pg-lede">{{ section.settings.lede }}</div>
+      <div class="pg-actions">
+        <a class="pg-btn" href="{{ section.settings.portal_url }}" target="_blank" rel="noopener">{{ section.settings.button_label }}</a>
+        <a class="pg-link" href="#setup">First time? Set up your account</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="pg-band">
+    <div class="pg-wrap pg-split">
+      <h2 class="pg-h2">{{ section.settings.what_title }}</h2>
+      <div class="pg-prose">{{ section.settings.what_body }}</div>
+    </div>
+  </section>
+
+  <section class="pg-band pg-band--sand" id="setup">
+    <div class="pg-wrap pg-split">
+      <h2 class="pg-h2">{{ section.settings.setup_title }}</h2>
+      <div class="pg-prose pg-steps">{{ section.settings.setup_body }}</div>
+    </div>
+  </section>
+
+  {%- if guides.size > 0 -%}
+  <section class="pg-band">
+    <div class="pg-wrap">
+      <h2 class="pg-h2">{{ section.settings.guides_title }}</h2>
+      <div class="pg-intro">{{ section.settings.guides_intro }}</div>
+      <ul class="pg-guides">
+        {%- for b in guides -%}
+          <li {{ b.shopify_attributes }}>
+            <a href="{{ b.settings.url }}" target="_blank" rel="noopener">
+              <span class="pg-guide-t">{{ b.settings.label }}</span>
+              <span class="pg-guide-d">{{ b.settings.text }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if fixes.size > 0 -%}
+  <section class="pg-band pg-band--sand">
+    <div class="pg-wrap pg-split">
+      <h2 class="pg-h2">{{ section.settings.fix_title }}</h2>
+      <div class="pg-fixes">
+        {%- for b in fixes -%}
+          <details {{ b.shopify_attributes }}>
+            <summary>{{ b.settings.q }}</summary>
+            <div class="pg-prose">{{ b.settings.a }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if people.size > 0 -%}
+  <section class="pg-band" id="contact">
+    <div class="pg-wrap">
+      <h2 class="pg-h2">{{ section.settings.people_title }}</h2>
+      <div class="pg-intro">{{ section.settings.people_intro }}</div>
+      <div class="pg-people">
+        {%- for b in people -%}
+          <article class="pg-person" {{ b.shopify_attributes }}>
+            {%- if b.settings.photo != blank -%}
+              {{ b.settings.photo | image_url: width: 240 | image_tag: class: 'pg-photo', alt: b.settings.name, loading: 'lazy' }}
+            {%- endif -%}
+            <h3 class="pg-h3">{{ b.settings.name }}</h3>
+            <p class="pg-role">{{ b.settings.role }}</p>
+            <div class="pg-prose">{{ b.settings.helps }}</div>
+            <p class="pg-reach">
+              {%- if b.settings.phone != blank -%}<a href="tel:{{ b.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}">{{ b.settings.phone }}</a>{%- endif -%}
+              {%- if b.settings.email != blank -%}<a href="mailto:{{ b.settings.email }}?subject={{ b.settings.subject | url_encode }}">{{ b.settings.email }}</a>{%- endif -%}
+            </p>
+            {%- if b.settings.subject != blank -%}<p class="pg-small">Subject line: {{ b.settings.subject }}</p>{%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+      <div class="pg-small pg-hours">{{ section.settings.hours }}</div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if clinicians.size > 0 -%}
+  <section class="pg-band pg-band--sand">
+    <div class="pg-wrap">
+      <h2 class="pg-h2">{{ section.settings.clin_title }}</h2>
+      <div class="pg-intro">{{ section.settings.clin_intro }}</div>
+      <ul class="pg-clins">
+        {%- for b in clinicians -%}
+          <li {{ b.shopify_attributes }}>
+            <a href="{{ b.settings.url }}">
+              <span class="pg-guide-t">{{ b.settings.name }}</span>
+              <span class="pg-guide-d">{{ b.settings.creds }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <section class="pg-band pg-band--navy">
+    <div class="pg-wrap pg-prose">{{ section.settings.crisis }}</div>
+  </section>
+</div>
+
+<style>
+  .pg { color: #3D2D29; font-family: Montserrat, sans-serif; }
+  .pg-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  .pg-hero { padding: 88px 0 64px; background: #fff; }
+  .pg-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9D654E; margin: 0 0 14px; }
+  .pg-h1 { font-family: 'Cormorant SC', serif; font-size: 54px; line-height: 1.05; color: #2B5275; margin: 0 0 20px; max-width: 16ch; }
+  .pg-lede { font-size: 18px; line-height: 1.6; max-width: 58ch; }
+  .pg-lede p { margin: 0 0 12px; }
+  .pg-actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 26px; }
+  .pg-btn { background: #2B5275; color: #fff; font-weight: 600; font-size: 15px; padding: 15px 28px; border-radius: 2px; text-decoration: none; }
+  .pg-btn:hover { background: #4E9FBF; }
+  .pg-link { color: #2B5275; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+  .pg-band { padding: 64px 0; background: #fff; }
+  .pg-band--sand { background: #EED9C5; }
+  .pg-band--navy { background: #2B5275; color: #fff; padding: 40px 0; }
+  .pg-band--navy a { color: #fff; }
+  .pg-split { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; }
+  .pg-h2 { font-family: 'Cormorant SC', serif; font-size: 34px; line-height: 1.1; color: #2B5275; margin: 0 0 16px; }
+  .pg-h3 { font-family: 'Cormorant SC', serif; font-size: 26px; color: #2B5275; margin: 12px 0 2px; }
+  .pg-prose { font-size: 16px; line-height: 1.7; }
+  .pg-prose p { margin: 0 0 14px; }
+  .pg-prose a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .pg-intro { font-size: 16px; line-height: 1.7; max-width: 64ch; margin-bottom: 28px; }
+  .pg-intro p { margin: 0; }
+  .pg-steps ol { margin: 0; padding-left: 22px; }
+  .pg-steps li { margin-bottom: 16px; padding-left: 6px; }
+  .pg-steps li::marker { font-family: 'Cormorant SC', serif; font-size: 22px; color: #2B5275; }
+  .pg-guides, .pg-clins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 40px; border-top: 1px solid rgba(43,82,117,.25); }
+  .pg-guides li, .pg-clins li { border-bottom: 1px solid rgba(43,82,117,.25); }
+  .pg-guides a, .pg-clins a { display: block; padding: 18px 0; text-decoration: none; color: inherit; }
+  .pg-guide-t { display: block; font-weight: 600; color: #2B5275; font-size: 16px; }
+  .pg-guide-t::after { content: " \2192"; }
+  .pg-guide-d { display: block; font-size: 14px; line-height: 1.55; margin-top: 4px; }
+  .pg-guides a:hover .pg-guide-t, .pg-clins a:hover .pg-guide-t { color: #4E9FBF; }
+  .pg-fixes details { border-bottom: 1px solid rgba(43,82,117,.3); padding: 16px 0; }
+  .pg-fixes details:first-child { border-top: 1px solid rgba(43,82,117,.3); }
+  .pg-fixes summary { cursor: pointer; font-weight: 600; color: #2B5275; font-size: 16px; list-style: none; }
+  .pg-fixes summary::-webkit-details-marker { display: none; }
+  .pg-fixes summary::after { content: "+"; float: right; font-weight: 400; }
+  .pg-fixes details[open] summary::after { content: "\2212"; }
+  .pg-fixes .pg-prose { margin-top: 10px; }
+  .pg-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+  .pg-person { border-top: 3px solid #2B5275; padding-top: 6px; }
+  .pg-photo { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; display: block; margin-top: 14px; }
+  .pg-role { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9D654E; margin: 0 0 12px; }
+  .pg-reach { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 4px; }
+  .pg-reach a { color: #2B5275; font-weight: 600; text-decoration: none; }
+  .pg-small { font-size: 13px; line-height: 1.6; opacity: .85; margin: 0; }
+  .pg-hours { margin-top: 28px; }
+  .pg-hours p { margin: 0; }
+  @media (max-width: 800px) {
+    .pg-hero { padding: 56px 0 44px; }
+    .pg-h1 { font-size: 40px; }
+    .pg-split { grid-template-columns: 1fr; gap: 8px; }
+    .pg-band { padding: 48px 0; }
+    .pg-wrap { padding: 0 16px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Client portal guide",
+  "settings": [
+    { "type": "header", "content": "Opening" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "For current clients" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Client Portal" },
+    { "type": "richtext", "id": "lede", "label": "Lede", "default": "<p>Paperwork, appointments, telehealth, and secure messages with the practice all live in one place.</p>" },
+    { "type": "url", "id": "portal_url", "label": "Portal link", "default": "https://www.therapyportal.com/p/cfbl19734/" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign in to TherapyPortal" },
+    { "type": "header", "content": "What it is" },
+    { "type": "text", "id": "what_title", "label": "Heading", "default": "What TherapyPortal is" },
+    { "type": "richtext", "id": "what_body", "label": "Body", "default": "<p>Our records system is called TherapyNotes. The part you use is TherapyPortal.</p>" },
+    { "type": "header", "content": "Setup" },
+    { "type": "text", "id": "setup_title", "label": "Heading", "default": "Setting up your account" },
+    { "type": "richtext", "id": "setup_body", "label": "Steps (use a numbered list)" },
+    { "type": "header", "content": "Guides" },
+    { "type": "text", "id": "guides_title", "label": "Heading", "default": "Step-by-step guides" },
+    { "type": "richtext", "id": "guides_intro", "label": "Intro" },
+    { "type": "header", "content": "Troubleshooting" },
+    { "type": "text", "id": "fix_title", "label": "Heading", "default": "If something is not working" },
+    { "type": "header", "content": "Office contacts" },
+    { "type": "text", "id": "people_title", "label": "Heading", "default": "Who to contact" },
+    { "type": "richtext", "id": "people_intro", "label": "Intro" },
+    { "type": "richtext", "id": "hours", "label": "Hours line" },
+    { "type": "header", "content": "Clinicians" },
+    { "type": "text", "id": "clin_title", "label": "Heading", "default": "Your clinician" },
+    { "type": "richtext", "id": "clin_intro", "label": "Intro" },
+    { "type": "header", "content": "Closing" },
+    { "type": "richtext", "id": "crisis", "label": "Crisis line" }
+  ],
+  "blocks": [
+    { "type": "guide", "name": "Guide link", "settings": [
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "text", "id": "text", "label": "One line" },
+      { "type": "url", "id": "url", "label": "Link" } ] },
+    { "type": "fix", "name": "Troubleshooting item", "settings": [
+      { "type": "text", "id": "q", "label": "Problem" },
+      { "type": "richtext", "id": "a", "label": "What to do" } ] },
+    { "type": "person", "name": "Office contact", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "role", "label": "Role" },
+      { "type": "image_picker", "id": "photo", "label": "Photo" },
+      { "type": "richtext", "id": "helps", "label": "Contact them about" },
+      { "type": "text", "id": "phone", "label": "Phone" },
+      { "type": "text", "id": "email", "label": "Email" },
+      { "type": "text", "id": "subject", "label": "Suggested subject line" } ] },
+    { "type": "clinician", "name": "Clinician link", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "creds", "label": "Credentials" },
+      { "type": "url", "id": "url", "label": "Bio page" } ] }
+  ]
+}
+{% endschema %}

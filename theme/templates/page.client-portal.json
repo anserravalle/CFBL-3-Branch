@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "guide": {
+      "type": "cfbl-portal-guide",
+      "settings": {
+        "eyebrow": "For current clients",
+        "title": "Client Portal",
+        "lede": "<p>Paperwork, appointments, telehealth, and secure messages with the practice all live in one place. This page covers how to set up your account, how to use it, and who to call when something does not work.</p>",
+        "portal_url": "https://www.therapyportal.com/p/cfbl19734/",
+        "button_label": "Sign in to TherapyPortal",
+        "what_title": "What TherapyPortal is",
+        "what_body": "<p>We keep our records in a system called TherapyNotes. The part you use is TherapyPortal, a private, secure site with its own sign-in. In it you can complete and sign the paperwork we send, see your upcoming appointments, join telehealth sessions, and send secure messages to the practice.</p><p><strong>Appointment reminders now come by email only.</strong> We no longer send text reminders. If you have not seen one, check your spam or junk folder, mark our messages as not spam, and make sure we have the email address you actually use. If reminders still are not arriving, contact us rather than assuming nothing is scheduled.</p>",
+        "setup_title": "Setting up your account",
+        "setup_body": "<ol><li><p><strong>Open the invitation email.</strong> We send it from TherapyNotes when you start with us. Follow the setup link inside.</p></li><li><p><strong>Verify and create a password.</strong> You will confirm the client's date of birth and choose a password. For a minor, the parent or guardian sets up access.</p></li><li><p><strong>Bookmark the portal.</strong> After setup, sign in from the button at the top of this page with your email and password. You do not need the invitation again.</p></li><li><p><strong>Watch the seven-day window.</strong> The invitation link expires after seven days. An expired link does not affect your care or your appointment. It means you need a new invitation, and the office can send one.</p></li></ol>",
+        "guides_title": "Step-by-step guides",
+        "guides_intro": "<p>TherapyNotes publishes illustrated instructions you can follow on your own screen. Each opens in a new tab.</p>",
+        "fix_title": "If something is not working",
+        "people_title": "Who to contact",
+        "people_intro": "<p>Two people in the office handle most portal and scheduling questions. Call the office line or email the shared office address with the subject line below, and your message goes to the right person.</p>",
+        "hours": "<p>Office hours: Monday to Thursday, 10 a.m. to 6 p.m. Friday, 10 a.m. to 4 p.m. We usually respond within 24 to 48 hours. Please keep private health information out of ordinary email and use the portal's secure messaging instead.</p>",
+        "clin_title": "Your clinician",
+        "clin_intro": "<p>For questions about your care between sessions, send your clinician a secure message through the portal. Each page below has that clinician's background and the work they do.</p>",
+        "crisis": "<p>The portal and email are not monitored for emergencies. If you are in crisis, call or text 988, call 911, or go to your nearest emergency room.</p>"
+      },
+      "blocks": {
+        "g1": { "type": "guide", "settings": { "label": "Reset your password", "text": "Locked out or forgot your password.", "url": "https://support.therapynotes.com/hc/en-us/articles/30661354791707-Resetting-Your-Password-as-a-TherapyPortal-User" } },
+        "g2": { "type": "guide", "settings": { "label": "Complete and sign paperwork", "text": "Review, sign, or upload the documents we send.", "url": "https://support.therapynotes.com/hc/en-us/articles/30661350790043-Review-Sign-or-Upload-a-Document-as-a-TherapyPortal-User" } },
+        "g3": { "type": "guide", "settings": { "label": "View and manage appointments", "text": "See what is scheduled and request changes.", "url": "https://support.therapynotes.com/hc/en-us/articles/30661440880027-Request-and-Manage-Appointments-as-a-TherapyPortal-User" } },
+        "g4": { "type": "guide", "settings": { "label": "Join a telehealth appointment", "text": "Connect to a video session from the portal.", "url": "https://support.therapynotes.com/hc/en-us/articles/30661339116571-How-to-Join-a-Telehealth-Session-as-a-TherapyPortal-User" } },
+        "g5": { "type": "guide", "settings": { "label": "Send a secure message", "text": "Write to the practice without using ordinary email.", "url": "https://support.therapynotes.com/hc/en-us/articles/30661444948507-How-to-Use-Secure-Messaging-as-a-TherapyPortal-User" } },
+        "f1": { "type": "fix", "settings": { "q": "I never received the invitation", "a": "<p>Search your inbox, spam, and junk folders for a message from TherapyNotes. If it is not there, contact the office to confirm the email address we have on file and ask for a new invitation.</p>" } },
+        "f2": { "type": "fix", "settings": { "q": "My invitation link expired", "a": "<p>Invitations expire after seven days. Your care and appointments are not affected. Call or email the office and we will send a new one.</p>" } },
+        "f3": { "type": "fix", "settings": { "q": "I forgot my password", "a": "<p>Use Forgot Password on the sign-in page, or follow the TherapyNotes password guide above. If the reset does not work, contact the office and we can send a reset from our side.</p>" } },
+        "f4": { "type": "fix", "settings": { "q": "I am not getting appointment reminders", "a": "<p>Reminders come by email only. Check spam and junk, mark our messages as not spam, and confirm we have your current address. Until reminders arrive, you can always see your schedule in the portal.</p>" } },
+        "f5": { "type": "fix", "settings": { "q": "Telehealth will not connect", "a": "<p>Sign in a few minutes early, allow camera and microphone access when your browser asks, and try another browser or device if the video does not start. If you still cannot connect at your appointment time, call the office.</p>" } },
+        "p1": { "type": "person", "settings": { "name": "Jada Senter", "role": "Practice Manager", "helps": "<p>Scheduling and rescheduling, portal invitations and access, insurance, and billing questions.</p>", "phone": "(302) 608-3780", "email": "admin@balancedlivingde.com", "subject": "Attn: Jada" } },
+        "p2": { "type": "person", "settings": { "name": "Kim Shiflett", "role": "Assessment Team Lead", "helps": "<p>Psychological evaluations: scheduling testing, evaluation paperwork and questionnaires, and what to expect on testing day and at feedback.</p>", "phone": "(302) 608-3780", "email": "admin@balancedlivingde.com", "subject": "Attn: Kim" } },
+        "c1": { "type": "clinician", "settings": { "name": "Dr. Niki Serravalle", "creds": "PsyD, LPCMH, NCC. Founder, licensed psychologist", "url": "/pages/niki-serravalle" } },
+        "c2": { "type": "clinician", "settings": { "name": "Amanda Foxwell", "creds": "LPCMH, NCC", "url": "/pages/amanda-foxwell" } },
+        "c3": { "type": "clinician", "settings": { "name": "Brianna Patton", "creds": "LACMH, NCC", "url": "/pages/brianna-patton" } },
+        "c4": { "type": "clinician", "settings": { "name": "Brittany Heitmann", "creds": "LPCMH, NCC", "url": "/pages/brittney-heitmann" } }
+      },
+      "block_order": ["g1","g2","g3","g4","g5","f1","f2","f3","f4","f5","p1","p2","c1","c2","c3","c4"]
+    }
+  },
+  "order": ["guide"]
+}
