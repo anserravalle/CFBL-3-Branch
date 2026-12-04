@@ -16,7 +16,7 @@
         "guides_intro": "<p>TherapyNotes publishes illustrated instructions you can follow on your own screen. Each opens in a new tab.</p>",
         "fix_title": "If something is not working",
         "people_title": "Who to contact",
-        "people_intro": "<p>Two people in the office handle most portal and scheduling questions. Call the office line or email the shared office address with the subject line below, and your message goes to the right person.</p>",
+        "people_intro": "<p>Two people in the office handle most portal, scheduling, and evaluation questions. Call the office line or email the person below who fits your question.</p>",
         "hours": "<p>Office hours: Monday to Thursday, 10 a.m. to 6 p.m. Friday, 10 a.m. to 4 p.m. We usually respond within 24 to 48 hours. Please keep private health information out of ordinary email and use the portal's secure messaging instead.</p>",
         "clin_title": "Your clinician",
         "clin_intro": "<p>For questions about your care between sessions, send your clinician a secure message through the portal. Each page below has that clinician's background and the work they do.</p>",
@@ -112,7 +112,7 @@
             "helps": "<p>Scheduling and rescheduling, portal invitations and access, insurance, and billing questions.</p>",
             "phone": "(302) 608-3780",
             "email": "admin@balancedlivingde.com",
-            "subject": "Attn: Jada",
+            "subject": "",
             "photo": "shopify://shop_images/Jada_1_1.jpg"
           }
         },
@@ -123,8 +123,8 @@
             "role": "Assessment Team Lead",
             "helps": "<p>Psychological evaluations: scheduling testing, evaluation paperwork and questionnaires, and what to expect on testing day and at feedback.</p>",
             "phone": "(302) 608-3780",
-            "email": "admin@balancedlivingde.com",
-            "subject": "Attn: Kim",
+            "email": "kimmy@balancedlivingde.com",
+            "subject": "",
             "photo": "shopify://shop_images/Kimmy_cover_wider.jpg"
           }
         },
@@ -157,7 +157,7 @@
           "settings": {
             "name": "Brittany Heitmann",
             "creds": "LPCMH, NCC",
-            "url": "/pages/brittney-heitmann"
+            "url": "/pages/brittany-heitmann"
           }
         }
       },
