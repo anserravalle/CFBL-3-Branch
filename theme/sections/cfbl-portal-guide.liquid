@@ -112,7 +112,7 @@
             <div class="pg-prose">{{ b.settings.helps }}</div>
             <p class="pg-reach">
               {%- if b.settings.phone != blank -%}<a href="tel:{{ b.settings.phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}">{{ b.settings.phone }}</a>{%- endif -%}
-              {%- if b.settings.email != blank -%}<a href="mailto:{{ b.settings.email }}?subject={{ b.settings.subject | url_encode }}">{{ b.settings.email }}</a>{%- endif -%}
+              {%- if b.settings.email != blank -%}<a href="mailto:{{ b.settings.email }}{% if b.settings.subject != blank %}?subject={{ b.settings.subject | url_encode }}{% endif %}">{{ b.settings.email }}</a>{%- endif -%}
             </p>
             {%- if b.settings.subject != blank -%}<p class="pg-small">Subject line: {{ b.settings.subject }}</p>{%- endif -%}
           </article>
