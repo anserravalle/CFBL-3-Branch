@@ -43,9 +43,16 @@
   </section>
 
   {%- if section.settings.break_image != blank -%}
-  <figure class="pg-break">
-    {{ section.settings.break_image | image_url: width: 2000 | image_tag: class: 'pg-break-img', alt: section.settings.break_image.alt, widths: '800, 1200, 1600, 2000', sizes: '100vw', loading: 'lazy' }}
-    {%- if section.settings.break_caption != blank -%}<figcaption>{{ section.settings.break_caption }}</figcaption>{%- endif -%}
+  <figure class="pg-strip">
+    <div class="pg-strip-row">
+      {%- for key in 'break_image,break_image_2,break_image_3' | split: ',' -%}
+        {%- assign img = section.settings[key] -%}
+        {%- if img != blank -%}
+          {{ img | image_url: width: 900 | image_tag: class: 'pg-strip-img', alt: img.alt, widths: '450, 700, 900', sizes: '33vw', loading: 'lazy' }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.break_caption != blank -%}<figcaption class="pg-wrap">{{ section.settings.break_caption }}</figcaption>{%- endif -%}
   </figure>
   {%- endif -%}
 
@@ -146,10 +153,11 @@
   .pg-hero { padding: 88px 0 64px; background: #fff; }
   .pg-hero-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: center; }
   .pg-hero-fig { margin: 0; }
-  .pg-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; border-radius: 2px; }
-  .pg-break { margin: 0; position: relative; }
-  .pg-break-img { width: 100%; height: 420px; object-fit: cover; display: block; }
-  .pg-break figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px max(20px, calc((100% - 1040px) / 2)) 18px; background: linear-gradient(transparent, rgba(0,0,0,.45)); font-size: 13px; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+  .pg-hero-img { width: 100%; height: 520px; object-fit: cover; object-position: center 40%; display: block; border-radius: 2px; }
+  .pg-strip { margin: 0; background: #fff; padding-bottom: 8px; }
+  .pg-strip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pg-strip-img { width: 100%; height: 440px; object-fit: cover; display: block; }
+  .pg-strip figcaption { font-size: 13px; letter-spacing: .04em; color: #9D654E; padding-top: 12px; }
   .pg-side-img { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; display: block; margin-top: 12px; border-radius: 2px; }
   .pg-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9D654E; margin: 0 0 14px; }
   .pg-h1 { font-family: 'Cormorant SC', serif; font-size: 54px; line-height: 1.05; color: #2B5275; margin: 0 0 20px; max-width: 16ch; }
@@ -202,7 +210,8 @@
     .pg-h1 { font-size: 40px; }
     .pg-hero-grid { grid-template-columns: 1fr; gap: 32px; }
     .pg-hero-img { height: 280px; }
-    .pg-break-img { height: 260px; }
+    .pg-strip-img { height: 200px; }
+    .pg-strip-row { gap: 4px; }
     .pg-side-img { display: none; }
     .pg-split { grid-template-columns: 1fr; gap: 8px; }
     .pg-band { padding: 48px 0; }
@@ -221,8 +230,10 @@
     { "type": "url", "id": "portal_url", "label": "Portal link", "default": "https://www.therapyportal.com/p/cfbl19734/" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign in to TherapyPortal" },
     { "type": "image_picker", "id": "hero_image", "label": "Opening photo" },
-    { "type": "image_picker", "id": "break_image", "label": "Full-width photo after setup" },
-    { "type": "text", "id": "break_caption", "label": "Full-width photo caption" },
+    { "type": "image_picker", "id": "break_image", "label": "Photo strip, first" },
+    { "type": "image_picker", "id": "break_image_2", "label": "Photo strip, second" },
+    { "type": "image_picker", "id": "break_image_3", "label": "Photo strip, third" },
+    { "type": "text", "id": "break_caption", "label": "Photo strip caption" },
     { "type": "image_picker", "id": "fix_image", "label": "Troubleshooting photo" },
     { "type": "header", "content": "What it is" },
     { "type": "text", "id": "what_title", "label": "Heading", "default": "What TherapyPortal is" },

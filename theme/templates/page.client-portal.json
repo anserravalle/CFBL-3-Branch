@@ -21,10 +21,12 @@
         "clin_title": "Your clinician",
         "clin_intro": "<p>For questions about your care between sessions, send your clinician a secure message through the portal. Each page below has that clinician's background and the work they do.</p>",
         "crisis": "<p>The portal and email are not monitored for emergencies. If you are in crisis, call or text 988, call 911, or go to your nearest emergency room.</p>",
-        "hero_image": "shopify://shop_images/CFBL_property_sign_garden_wide.jpg",
-        "break_image": "shopify://shop_images/CFBL_leaves_wide.jpg",
-        "break_caption": "",
-        "fix_image": "shopify://shop_images/CFBL_property_swallowtail_zinnias.jpg"
+        "hero_image": "shopify://shop_images/CFBL_property_house_sign_fall.jpg",
+        "break_image": "shopify://shop_images/CFBL_property_path_golden.jpg",
+        "break_caption": "The walking trail on our grounds in Townsend",
+        "fix_image": "shopify://shop_images/CFBL_property_path_curve.jpg",
+        "break_image_2": "shopify://shop_images/CFBL_property_path_stones.jpg",
+        "break_image_3": "shopify://shop_images/CFBL_property_sun_pasture.jpg"
       },
       "blocks": {
         "g1": {
