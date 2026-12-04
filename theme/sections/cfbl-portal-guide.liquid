@@ -10,7 +10,8 @@
 -%}
 <div class="pg">
   <header class="pg-hero">
-    <div class="pg-wrap">
+    <div class="pg-wrap pg-hero-grid">
+      <div>
       <p class="pg-eyebrow">{{ section.settings.eyebrow }}</p>
       <h1 class="pg-h1">{{ section.settings.title }}</h1>
       <div class="pg-lede">{{ section.settings.lede }}</div>
@@ -18,6 +19,12 @@
         <a class="pg-btn" href="{{ section.settings.portal_url }}" target="_blank" rel="noopener">{{ section.settings.button_label }}</a>
         <a class="pg-link" href="#setup">First time? Set up your account</a>
       </div>
+      </div>
+      {%- if section.settings.hero_image != blank -%}
+        <figure class="pg-hero-fig">
+          {{ section.settings.hero_image | image_url: width: 1400 | image_tag: class: 'pg-hero-img', alt: section.settings.hero_image.alt, widths: '600, 900, 1200, 1400', sizes: '(max-width: 800px) 100vw, 50vw' }}
+        </figure>
+      {%- endif -%}
     </div>
   </header>
 
@@ -34,6 +41,13 @@
       <div class="pg-prose pg-steps">{{ section.settings.setup_body }}</div>
     </div>
   </section>
+
+  {%- if section.settings.break_image != blank -%}
+  <figure class="pg-break">
+    {{ section.settings.break_image | image_url: width: 2000 | image_tag: class: 'pg-break-img', alt: section.settings.break_image.alt, widths: '800, 1200, 1600, 2000', sizes: '100vw', loading: 'lazy' }}
+    {%- if section.settings.break_caption != blank -%}<figcaption>{{ section.settings.break_caption }}</figcaption>{%- endif -%}
+  </figure>
+  {%- endif -%}
 
   {%- if guides.size > 0 -%}
   <section class="pg-band">
@@ -57,7 +71,12 @@
   {%- if fixes.size > 0 -%}
   <section class="pg-band pg-band--sand">
     <div class="pg-wrap pg-split">
-      <h2 class="pg-h2">{{ section.settings.fix_title }}</h2>
+      <div>
+        <h2 class="pg-h2">{{ section.settings.fix_title }}</h2>
+        {%- if section.settings.fix_image != blank -%}
+          {{ section.settings.fix_image | image_url: width: 800 | image_tag: class: 'pg-side-img', alt: section.settings.fix_image.alt, loading: 'lazy' }}
+        {%- endif -%}
+      </div>
       <div class="pg-fixes">
         {%- for b in fixes -%}
           <details {{ b.shopify_attributes }}>
@@ -125,6 +144,13 @@
   .pg { color: #3D2D29; font-family: Montserrat, sans-serif; }
   .pg-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   .pg-hero { padding: 88px 0 64px; background: #fff; }
+  .pg-hero-grid { display: grid; grid-template-columns: 6fr 5fr; gap: 56px; align-items: center; }
+  .pg-hero-fig { margin: 0; }
+  .pg-hero-img { width: 100%; height: 460px; object-fit: cover; display: block; border-radius: 2px; }
+  .pg-break { margin: 0; position: relative; }
+  .pg-break-img { width: 100%; height: 420px; object-fit: cover; display: block; }
+  .pg-break figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px max(20px, calc((100% - 1040px) / 2)) 18px; background: linear-gradient(transparent, rgba(0,0,0,.45)); font-size: 13px; letter-spacing: .06em; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+  .pg-side-img { width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; display: block; margin-top: 12px; border-radius: 2px; }
   .pg-eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #9D654E; margin: 0 0 14px; }
   .pg-h1 { font-family: 'Cormorant SC', serif; font-size: 54px; line-height: 1.05; color: #2B5275; margin: 0 0 20px; max-width: 16ch; }
   .pg-lede { font-size: 18px; line-height: 1.6; max-width: 58ch; }
@@ -164,7 +190,7 @@
   .pg-fixes .pg-prose { margin-top: 10px; }
   .pg-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
   .pg-person { border-top: 3px solid #2B5275; padding-top: 6px; }
-  .pg-photo { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; display: block; margin-top: 14px; }
+  .pg-photo { width: 120px; height: 120px; object-fit: cover; object-position: center 30%; border-radius: 50%; display: block; margin-top: 14px; }
   .pg-role { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #9D654E; margin: 0 0 12px; }
   .pg-reach { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 4px; }
   .pg-reach a { color: #2B5275; font-weight: 600; text-decoration: none; }
@@ -174,6 +200,10 @@
   @media (max-width: 800px) {
     .pg-hero { padding: 56px 0 44px; }
     .pg-h1 { font-size: 40px; }
+    .pg-hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .pg-hero-img { height: 280px; }
+    .pg-break-img { height: 260px; }
+    .pg-side-img { display: none; }
     .pg-split { grid-template-columns: 1fr; gap: 8px; }
     .pg-band { padding: 48px 0; }
     .pg-wrap { padding: 0 16px; }
@@ -190,6 +220,10 @@
     { "type": "richtext", "id": "lede", "label": "Lede", "default": "<p>Paperwork, appointments, telehealth, and secure messages with the practice all live in one place.</p>" },
     { "type": "url", "id": "portal_url", "label": "Portal link", "default": "https://www.therapyportal.com/p/cfbl19734/" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign in to TherapyPortal" },
+    { "type": "image_picker", "id": "hero_image", "label": "Opening photo" },
+    { "type": "image_picker", "id": "break_image", "label": "Full-width photo after setup" },
+    { "type": "text", "id": "break_caption", "label": "Full-width photo caption" },
+    { "type": "image_picker", "id": "fix_image", "label": "Troubleshooting photo" },
     { "type": "header", "content": "What it is" },
     { "type": "text", "id": "what_title", "label": "Heading", "default": "What TherapyPortal is" },
     { "type": "richtext", "id": "what_body", "label": "Body", "default": "<p>Our records system is called TherapyNotes. The part you use is TherapyPortal.</p>" },
